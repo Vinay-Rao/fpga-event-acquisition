@@ -1,0 +1,12 @@
+# GHDL build artifacts
+*.o
+work-obj*.cf
+e~*
+/and_gate
+/timestamp_counter
+/timestamp_counter_buggy
+/event_synchronizer
+/tb_*
+
+# Editor backup files
+*~
