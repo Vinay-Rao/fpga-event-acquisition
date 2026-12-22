@@ -10,3 +10,13 @@ e~*
 
 # Editor backup files
 *~
+
+# Experimental buggy exercise files
+rtl/timestamp_counter_buggy.vhd
+tb/tb_timestamp_counter_buggy.vhd
+
+# Intermediate and debugging waveforms
+sim/waveforms/event_synchronizer.vcd
+sim/waveforms/event_synchronizer_debug.vcd
+sim/waveforms/timestamp_counter.vcd
+sim/waveforms/timestamp_counter_buggy.vcd
