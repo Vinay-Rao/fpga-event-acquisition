@@ -1,0 +1,67 @@
+$date
+  Wed Dec 23 17:12:58 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module textio $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module env $end
+$upscope $end
+$scope module tb_event_capture $end
+$var reg 1 ! event_pulse $end
+$var reg 32 " timestamp[31:0] $end
+$var reg 1 # fifo_full $end
+$var reg 1 $ fifo_wr_en $end
+$var reg 48 % fifo_data[47:0] $end
+$var reg 1 & lost_event $end
+$scope module dut $end
+$var reg 1 ' event_pulse $end
+$var reg 32 ( timestamp[31:0] $end
+$var reg 1 ) fifo_full $end
+$var reg 1 * fifo_wr_en $end
+$var reg 48 + fifo_data[47:0] $end
+$var reg 1 , lost_event $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+1!
+b00000000000000000000000000000111 "
+0#
+1$
+b000000000000000000000000000001110000000100000000 %
+0&
+1'
+b00000000000000000000000000000111 (
+0)
+1*
+b000000000000000000000000000001110000000100000000 +
+0,
+#1000000
+0!
+0$
+0'
+0*
+#2000000
+1!
+1#
+1&
+1'
+1)
+1,
+#3000000
+0#
+1$
+0&
+0)
+1*
+0,
+#4000000

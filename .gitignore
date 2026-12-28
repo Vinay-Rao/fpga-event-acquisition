@@ -20,3 +20,22 @@ sim/waveforms/event_synchronizer.vcd
 sim/waveforms/event_synchronizer_debug.vcd
 sim/waveforms/timestamp_counter.vcd
 sim/waveforms/timestamp_counter_buggy.vcd
+
+# macOS metadata
+.DS_Store
+
+# Additional GHDL-generated executables
+/fpga_event_acquisition_top
+/tb_fpga_event_acquisition_concurrent
+
+# Large or temporary simulation waveforms
+sim/waveforms/top_level_basic.vcd
+*.ghw
+
+# Local testbench backups
+tb/tb_fpga_event_acquisition_top_old*.vhd
+
+# Intermediate waveform files
+sim/waveforms/host_interface_initial.vcd
+sim/waveforms/top_level_two_events.vcd
+
