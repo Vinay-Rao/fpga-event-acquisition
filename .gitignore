@@ -15,12 +15,6 @@ e~*
 rtl/timestamp_counter_buggy.vhd
 tb/tb_timestamp_counter_buggy.vhd
 
-# Intermediate and debugging waveforms
-sim/waveforms/event_synchronizer.vcd
-sim/waveforms/event_synchronizer_debug.vcd
-sim/waveforms/timestamp_counter.vcd
-sim/waveforms/timestamp_counter_buggy.vcd
-
 # macOS metadata
 .DS_Store
 
@@ -29,13 +23,16 @@ sim/waveforms/timestamp_counter_buggy.vcd
 /tb_fpga_event_acquisition_concurrent
 
 # Large or temporary simulation waveforms
-sim/waveforms/top_level_basic.vcd
 *.ghw
+
+# Temporary simulation waveforms
+sim/waveforms/*_debug.vcd
 
 # Local testbench backups
 tb/tb_fpga_event_acquisition_top_old*.vhd
 
-# Intermediate waveform files
-sim/waveforms/host_interface_initial.vcd
-sim/waveforms/top_level_two_events.vcd
+# Current GHDL build directory
+/build/
 
+# Generated test output
+/test_results.log

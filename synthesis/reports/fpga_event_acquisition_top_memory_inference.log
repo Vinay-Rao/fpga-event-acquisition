@@ -1,0 +1,774 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Running command `read_verilog synthesis/netlist/fpga_event_acquisition_top.v; hierarchy -top fpga_event_acquisition_top; proc; opt; memory_dff; memory_collect; stat' --
+
+1. Executing Verilog-2005 frontend: synthesis/netlist/fpga_event_acquisition_top.v
+Parsing Verilog input from `synthesis/netlist/fpga_event_acquisition_top.v' to AST representation.
+Generating RTLIL representation for module `\host_register_interface_Brtl'.
+Generating RTLIL representation for module `\sync_fifo_Brtl'.
+Generating RTLIL representation for module `\event_capture_Brtl'.
+Generating RTLIL representation for module `\timestamp_counter_Brtl'.
+Generating RTLIL representation for module `\event_synchronizer_Brtl'.
+Generating RTLIL representation for module `\fpga_event_acquisition_top'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \fpga_event_acquisition_top
+Used module:     \host_register_interface_Brtl
+Used module:     \sync_fifo_Brtl
+Used module:     \event_capture_Brtl
+Used module:     \timestamp_counter_Brtl
+Used module:     \event_synchronizer_Brtl
+
+2.2. Analyzing design hierarchy..
+Top module:  \fpga_event_acquisition_top
+Used module:     \host_register_interface_Brtl
+Used module:     \sync_fifo_Brtl
+Used module:     \event_capture_Brtl
+Used module:     \timestamp_counter_Brtl
+Used module:     \event_synchronizer_Brtl
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88 in module sync_fifo_Brtl.
+Marked 1 switch rules as full_case in process $synthesis/netlist/fpga_event_acquisition_top.v:174$proc$33 in module host_register_interface_Brtl.
+Marked 1 switch rules as full_case in process $synthesis/netlist/fpga_event_acquisition_top.v:164$proc$32 in module host_register_interface_Brtl.
+Marked 1 switch rules as full_case in process $synthesis/netlist/fpga_event_acquisition_top.v:152$proc$31 in module host_register_interface_Brtl.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 42 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:511$proc$129'.
+  Set init value: \n37 = 1'0
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:506$proc$128'.
+  Set init value: \n36 = 1'0
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:501$proc$127'.
+  Set init value: \n35 = 1'0
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:484$proc$126'.
+  Set init value: \sync_ff2_d = 1'0
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:479$proc$125'.
+  Set init value: \sync_ff2 = 1'0
+Found init rule in `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:474$proc$124'.
+  Set init value: \sync_ff1 = 1'0
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:389$proc$104'.
+  Set init value: \n165 = 1'0
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:384$proc$103'.
+  Set init value: \n164 = 48'000000000000000000000000000000000000000000000000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:379$proc$102'.
+  Set init value: \n163 = 5'00000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:374$proc$101'.
+  Set init value: \n162 = 4'0000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:369$proc$100'.
+  Set init value: \n161 = 4'0000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:292$proc$99'.
+  Set init value: \data_valid_reg = 1'0
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:287$proc$98'.
+  Set init value: \data_out_reg = 48'000000000000000000000000000000000000000000000000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:282$proc$97'.
+  Set init value: \count = 5'00000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:277$proc$96'.
+  Set init value: \rd_ptr = 4'0000
+Found init rule in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:272$proc$95'.
+  Set init value: \wr_ptr = 4'0000
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:511$proc$129'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:506$proc$128'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:501$proc$127'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:484$proc$126'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:479$proc$125'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:474$proc$124'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:509$proc$123'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:504$proc$122'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:499$proc$121'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:482$proc$114'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:477$proc$113'.
+Creating decoders for process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:472$proc$112'.
+Creating decoders for process `\timestamp_counter_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:449$proc$111'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:389$proc$104'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:384$proc$103'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:379$proc$102'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:374$proc$101'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:369$proc$100'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:292$proc$99'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:287$proc$98'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:282$proc$97'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:277$proc$96'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:272$proc$95'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+     1/3: $1$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_EN[47:0]$94
+     2/3: $1$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_DATA[47:0]$93
+     3/3: $1$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_ADDR[3:0]$92
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:387$proc$86'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:382$proc$85'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:377$proc$84'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:372$proc$83'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:367$proc$82'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:290$proc$49'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46'.
+Creating decoders for process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45'.
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:204$proc$43'.
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:201$proc$42'.
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:198$proc$41'.
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:174$proc$33'.
+     1/1: $1\n241[15:0]
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:164$proc$32'.
+     1/1: $1\n237[14:0]
+Creating decoders for process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:152$proc$31'.
+     1/1: $1\n232[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\event_synchronizer_Brtl.\sync_ff2_d' from process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:482$proc$114'.
+Removing init bit 1'0 for non-memory siginal `\event_synchronizer_Brtl.\sync_ff2_d` in process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:482$proc$114`.
+No latch inferred for signal `\event_synchronizer_Brtl.\sync_ff2' from process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:477$proc$113'.
+Removing init bit 1'0 for non-memory siginal `\event_synchronizer_Brtl.\sync_ff2` in process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:477$proc$113`.
+No latch inferred for signal `\event_synchronizer_Brtl.\sync_ff1' from process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:472$proc$112'.
+Removing init bit 1'0 for non-memory siginal `\event_synchronizer_Brtl.\sync_ff1` in process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:472$proc$112`.
+No latch inferred for signal `\sync_fifo_Brtl.\data_valid_reg' from process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:290$proc$49'.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_valid_reg` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:290$proc$49`.
+No latch inferred for signal `\sync_fifo_Brtl.\data_out_reg' from process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48'.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [0]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [1]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [2]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [3]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [4]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [5]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [6]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [7]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [8]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [9]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [10]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [11]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [12]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [13]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [14]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [15]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [16]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [17]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [18]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [19]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [20]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [21]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [22]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [23]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [24]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [25]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [26]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [27]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [28]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [29]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [30]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [31]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [32]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [33]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [34]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [35]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [36]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [37]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [38]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [39]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [40]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [41]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [42]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [43]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [44]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [45]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [46]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\data_out_reg [47]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48`.
+No latch inferred for signal `\sync_fifo_Brtl.\count' from process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47'.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\count [0]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\count [1]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\count [2]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\count [3]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\count [4]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47`.
+No latch inferred for signal `\sync_fifo_Brtl.\rd_ptr' from process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46'.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\rd_ptr [0]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\rd_ptr [1]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\rd_ptr [2]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\rd_ptr [3]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46`.
+No latch inferred for signal `\sync_fifo_Brtl.\wr_ptr' from process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45'.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\wr_ptr [0]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\wr_ptr [1]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\wr_ptr [2]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45`.
+Removing init bit 1'0 for non-memory siginal `\sync_fifo_Brtl.\wr_ptr [3]` in process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45`.
+No latch inferred for signal `\host_register_interface_Brtl.\n241' from process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:174$proc$33'.
+No latch inferred for signal `\host_register_interface_Brtl.\n237' from process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:164$proc$32'.
+No latch inferred for signal `\host_register_interface_Brtl.\n232' from process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:152$proc$31'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\event_synchronizer_Brtl.\n37' using process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:509$proc$123'.
+  created $dff cell `$procdff$153' with positive edge clock.
+Creating register for signal `\event_synchronizer_Brtl.\n36' using process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:504$proc$122'.
+  created $dff cell `$procdff$154' with positive edge clock.
+Creating register for signal `\event_synchronizer_Brtl.\n35' using process `\event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:499$proc$121'.
+  created $dff cell `$procdff$155' with positive edge clock.
+Creating register for signal `\timestamp_counter_Brtl.\n49' using process `\timestamp_counter_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:449$proc$111'.
+  created $dff cell `$procdff$156' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_ADDR' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+  created $dff cell `$procdff$157' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_DATA' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+  created $dff cell `$procdff$158' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.$memwr$\mem$synthesis/netlist/fpga_event_acquisition_top.v:397$44_EN' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+  created $dff cell `$procdff$159' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.\n165' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:387$proc$86'.
+  created $dff cell `$procdff$160' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.\n164' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:382$proc$85'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.\n163' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:377$proc$84'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.\n162' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:372$proc$83'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\sync_fifo_Brtl.\n161' using process `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:367$proc$82'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\host_register_interface_Brtl.\n257' using process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:204$proc$43'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\host_register_interface_Brtl.\n256' using process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:201$proc$42'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\host_register_interface_Brtl.\n255' using process `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:198$proc$41'.
+  created $dff cell `$procdff$167' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:511$proc$129'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:506$proc$128'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:501$proc$127'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:484$proc$126'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:479$proc$125'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:474$proc$124'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:509$proc$123'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:504$proc$122'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:499$proc$121'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:482$proc$114'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:477$proc$113'.
+Removing empty process `event_synchronizer_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:472$proc$112'.
+Removing empty process `timestamp_counter_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:449$proc$111'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:389$proc$104'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:384$proc$103'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:379$proc$102'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:374$proc$101'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:369$proc$100'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:292$proc$99'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:287$proc$98'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:282$proc$97'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:277$proc$96'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:272$proc$95'.
+Found and cleaned up 1 empty switch in `\sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:394$proc$88'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:387$proc$86'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:382$proc$85'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:377$proc$84'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:372$proc$83'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:367$proc$82'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:290$proc$49'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:285$proc$48'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:280$proc$47'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:275$proc$46'.
+Removing empty process `sync_fifo_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:270$proc$45'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:204$proc$43'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:201$proc$42'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:198$proc$41'.
+Found and cleaned up 1 empty switch in `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:174$proc$33'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:174$proc$33'.
+Found and cleaned up 1 empty switch in `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:164$proc$32'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:164$proc$32'.
+Found and cleaned up 1 empty switch in `\host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:152$proc$31'.
+Removing empty process `host_register_interface_Brtl.$synthesis/netlist/fpga_event_acquisition_top.v:152$proc$31'.
+Cleaned up 4 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_event_acquisition_top.
+Optimizing module event_synchronizer_Brtl.
+<suppressed ~3 debug messages>
+Optimizing module timestamp_counter_Brtl.
+<suppressed ~1 debug messages>
+Optimizing module event_capture_Brtl.
+Optimizing module sync_fifo_Brtl.
+<suppressed ~7 debug messages>
+Optimizing module host_register_interface_Brtl.
+<suppressed ~4 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_event_acquisition_top.
+Optimizing module event_synchronizer_Brtl.
+Optimizing module timestamp_counter_Brtl.
+Optimizing module event_capture_Brtl.
+Optimizing module sync_fifo_Brtl.
+Optimizing module host_register_interface_Brtl.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_event_acquisition_top'.
+Computing hashes of 5 cells of `\fpga_event_acquisition_top'.
+Finding duplicate cells in `\fpga_event_acquisition_top'.
+Finding identical cells in module `\event_synchronizer_Brtl'.
+Computing hashes of 9 cells of `\event_synchronizer_Brtl'.
+Finding duplicate cells in `\event_synchronizer_Brtl'.
+Finding identical cells in module `\timestamp_counter_Brtl'.
+Computing hashes of 4 cells of `\timestamp_counter_Brtl'.
+Finding duplicate cells in `\timestamp_counter_Brtl'.
+Finding identical cells in module `\event_capture_Brtl'.
+Computing hashes of 3 cells of `\event_capture_Brtl'.
+Finding duplicate cells in `\event_capture_Brtl'.
+Finding identical cells in module `\sync_fifo_Brtl'.
+Computing hashes of 44 cells of `\sync_fifo_Brtl'.
+Finding duplicate cells in `\sync_fifo_Brtl'.
+Finding identical cells in module `\host_register_interface_Brtl'.
+Computing hashes of 49 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+Computing hashes of 42 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+Computing hashes of 41 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_event_acquisition_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \event_synchronizer_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \timestamp_counter_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \event_capture_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \sync_fifo_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \host_register_interface_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$149: { \n255 [32] \n255 [0] \n256 } -> { \n255 [32] \n255 [0] 1'1 }
+      Replacing known input bits on port A of cell $synthesis/netlist/fpga_event_acquisition_top.v:94$ternary$8: \fetch_pending -> 1'1
+      Replacing known input bits on port A of cell $synthesis/netlist/fpga_event_acquisition_top.v:102$ternary$12: \fetch_pending -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_event_acquisition_top.
+  Optimizing cells in module \event_synchronizer_Brtl.
+  Optimizing cells in module \timestamp_counter_Brtl.
+  Optimizing cells in module \event_capture_Brtl.
+  Optimizing cells in module \sync_fifo_Brtl.
+    Consolidated identical input bits for $mux cell $procmux$131:
+      Old ports: A=48'000000000000000000000000000000000000000000000000, B=48'111111111111111111111111111111111111111111111111, Y=$procmux$131_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$131_Y [0]
+      New connections: $procmux$131_Y [47:1] = { $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] $procmux$131_Y [0] }
+  Optimizing cells in module \sync_fifo_Brtl.
+  Optimizing cells in module \host_register_interface_Brtl.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_event_acquisition_top'.
+Computing hashes of 5 cells of `\fpga_event_acquisition_top'.
+Finding duplicate cells in `\fpga_event_acquisition_top'.
+Finding identical cells in module `\event_synchronizer_Brtl'.
+Computing hashes of 9 cells of `\event_synchronizer_Brtl'.
+Finding duplicate cells in `\event_synchronizer_Brtl'.
+Finding identical cells in module `\timestamp_counter_Brtl'.
+Computing hashes of 4 cells of `\timestamp_counter_Brtl'.
+Finding duplicate cells in `\timestamp_counter_Brtl'.
+Finding identical cells in module `\event_capture_Brtl'.
+Computing hashes of 3 cells of `\event_capture_Brtl'.
+Finding duplicate cells in `\event_capture_Brtl'.
+Finding identical cells in module `\sync_fifo_Brtl'.
+Computing hashes of 44 cells of `\sync_fifo_Brtl'.
+Finding duplicate cells in `\sync_fifo_Brtl'.
+Computing hashes of 43 cells of `\sync_fifo_Brtl'.
+Finding duplicate cells in `\sync_fifo_Brtl'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\host_register_interface_Brtl'.
+Computing hashes of 41 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+Removed a total of 1 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$153 ($dff) from module event_synchronizer_Brtl (D = \sync_ff2, Q = \n37, rval = 1'0).
+Adding SRST signal on $procdff$154 ($dff) from module event_synchronizer_Brtl (D = \sync_ff1, Q = \n36, rval = 1'0).
+Adding SRST signal on $procdff$155 ($dff) from module event_synchronizer_Brtl (D = \event_in, Q = \n35, rval = 1'0).
+Adding SRST signal on $procdff$156 ($dff) from module timestamp_counter_Brtl (D = \n44, Q = \n49, rval = 0).
+Adding SRST signal on $procdff$164 ($dff) from module sync_fifo_Brtl (D = \n99, Q = \n161, rval = 4'0000).
+Adding SRST signal on $procdff$160 ($dff) from module sync_fifo_Brtl (D = \n119, Q = \n165, rval = 1'0).
+Adding SRST signal on $procdff$161 ($dff) from module sync_fifo_Brtl (D = \n116, Q = \n164, rval = 48'000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$162 ($dff) from module sync_fifo_Brtl (D = \n134, Q = \n163, rval = 5'00000).
+Adding SRST signal on $procdff$163 ($dff) from module sync_fifo_Brtl (D = \n115, Q = \n162, rval = 4'0000).
+Adding SRST signal on $procdff$167 ($dff) from module host_register_interface_Brtl (D = \n194, Q = \n255, rval = 48'000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$165 ($dff) from module host_register_interface_Brtl (D = \n197, Q = \n257, rval = 1'0).
+Adding SRST signal on $procdff$166 ($dff) from module host_register_interface_Brtl (D = \n207, Q = \n256, rval = 1'0).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_event_acquisition_top..
+Finding unused cells or wires in module \event_synchronizer_Brtl..
+Finding unused cells or wires in module \timestamp_counter_Brtl..
+Finding unused cells or wires in module \event_capture_Brtl..
+Finding unused cells or wires in module \sync_fifo_Brtl..
+Finding unused cells or wires in module \host_register_interface_Brtl..
+Removed 19 unused cells and 158 unused wires.
+<suppressed ~40 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_event_acquisition_top.
+Optimizing module event_synchronizer_Brtl.
+Optimizing module timestamp_counter_Brtl.
+Optimizing module event_capture_Brtl.
+Optimizing module sync_fifo_Brtl.
+Optimizing module host_register_interface_Brtl.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_event_acquisition_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \event_synchronizer_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \timestamp_counter_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \event_capture_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \sync_fifo_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \host_register_interface_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_event_acquisition_top.
+  Optimizing cells in module \event_synchronizer_Brtl.
+  Optimizing cells in module \timestamp_counter_Brtl.
+  Optimizing cells in module \event_capture_Brtl.
+  Optimizing cells in module \sync_fifo_Brtl.
+  Optimizing cells in module \host_register_interface_Brtl.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_event_acquisition_top'.
+Computing hashes of 5 cells of `\fpga_event_acquisition_top'.
+Finding duplicate cells in `\fpga_event_acquisition_top'.
+Finding identical cells in module `\event_synchronizer_Brtl'.
+Computing hashes of 5 cells of `\event_synchronizer_Brtl'.
+Finding duplicate cells in `\event_synchronizer_Brtl'.
+Finding identical cells in module `\timestamp_counter_Brtl'.
+Computing hashes of 2 cells of `\timestamp_counter_Brtl'.
+Finding duplicate cells in `\timestamp_counter_Brtl'.
+Finding identical cells in module `\event_capture_Brtl'.
+Computing hashes of 3 cells of `\event_capture_Brtl'.
+Finding duplicate cells in `\event_capture_Brtl'.
+Finding identical cells in module `\sync_fifo_Brtl'.
+Computing hashes of 34 cells of `\sync_fifo_Brtl'.
+Finding duplicate cells in `\sync_fifo_Brtl'.
+Finding identical cells in module `\host_register_interface_Brtl'.
+Computing hashes of 37 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$177 ($sdff) from module sync_fifo_Brtl (D = \n114, Q = \n162).
+Adding EN signal on $auto$ff.cc:337:slice$173 ($sdff) from module sync_fifo_Brtl (D = \n97, Q = \n161).
+Adding EN signal on $auto$ff.cc:337:slice$176 ($sdff) from module sync_fifo_Brtl (D = \n134, Q = \n163).
+Adding EN signal on $auto$ff.cc:337:slice$175 ($sdff) from module sync_fifo_Brtl (D = \n166, Q = \n164).
+Adding EN signal on $auto$ff.cc:337:slice$178 ($sdff) from module host_register_interface_Brtl (D = \fifo_data_out, Q = \n255).
+Adding SRST signal on $auto$ff.cc:337:slice$180 ($sdff) from module host_register_interface_Brtl (D = \n196, Q = \n256, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$188 ($sdff) from module host_register_interface_Brtl (D = 1'1, Q = \n256).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_event_acquisition_top..
+Finding unused cells or wires in module \event_synchronizer_Brtl..
+Finding unused cells or wires in module \timestamp_counter_Brtl..
+Finding unused cells or wires in module \event_capture_Brtl..
+Finding unused cells or wires in module \sync_fifo_Brtl..
+Finding unused cells or wires in module \host_register_interface_Brtl..
+Removed 6 unused cells and 6 unused wires.
+<suppressed ~12 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_event_acquisition_top.
+Optimizing module event_synchronizer_Brtl.
+Optimizing module timestamp_counter_Brtl.
+Optimizing module event_capture_Brtl.
+Optimizing module sync_fifo_Brtl.
+<suppressed ~1 debug messages>
+Optimizing module host_register_interface_Brtl.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_event_acquisition_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \event_synchronizer_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \timestamp_counter_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \event_capture_Brtl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \sync_fifo_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \host_register_interface_Brtl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_event_acquisition_top.
+  Optimizing cells in module \event_synchronizer_Brtl.
+  Optimizing cells in module \timestamp_counter_Brtl.
+  Optimizing cells in module \event_capture_Brtl.
+  Optimizing cells in module \sync_fifo_Brtl.
+  Optimizing cells in module \host_register_interface_Brtl.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_event_acquisition_top'.
+Computing hashes of 5 cells of `\fpga_event_acquisition_top'.
+Finding duplicate cells in `\fpga_event_acquisition_top'.
+Finding identical cells in module `\event_synchronizer_Brtl'.
+Computing hashes of 5 cells of `\event_synchronizer_Brtl'.
+Finding duplicate cells in `\event_synchronizer_Brtl'.
+Finding identical cells in module `\timestamp_counter_Brtl'.
+Computing hashes of 2 cells of `\timestamp_counter_Brtl'.
+Finding duplicate cells in `\timestamp_counter_Brtl'.
+Finding identical cells in module `\event_capture_Brtl'.
+Computing hashes of 3 cells of `\event_capture_Brtl'.
+Finding duplicate cells in `\event_capture_Brtl'.
+Finding identical cells in module `\sync_fifo_Brtl'.
+Computing hashes of 32 cells of `\sync_fifo_Brtl'.
+Finding duplicate cells in `\sync_fifo_Brtl'.
+Finding identical cells in module `\host_register_interface_Brtl'.
+Computing hashes of 36 cells of `\host_register_interface_Brtl'.
+Finding duplicate cells in `\host_register_interface_Brtl'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_event_acquisition_top..
+Finding unused cells or wires in module \event_synchronizer_Brtl..
+Finding unused cells or wires in module \timestamp_counter_Brtl..
+Finding unused cells or wires in module \event_capture_Brtl..
+Finding unused cells or wires in module \sync_fifo_Brtl..
+Finding unused cells or wires in module \host_register_interface_Brtl..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_event_acquisition_top.
+Optimizing module event_synchronizer_Brtl.
+Optimizing module timestamp_counter_Brtl.
+Optimizing module event_capture_Brtl.
+Optimizing module sync_fifo_Brtl.
+Optimizing module host_register_interface_Brtl.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\sync_fifo_Brtl':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+
+6. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7. Printing statistics.
+
+=== fpga_event_acquisition_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+      209 wire bits
+       19 public wires
+      209 public wire bits
+       10 ports
+       75 port bits
+        5 submodules
+        1   event_capture_Brtl
+        1   event_synchronizer_Brtl
+        1   host_register_interface_Brtl
+        1   sync_fifo_Brtl
+        1   timestamp_counter_Brtl
+
+=== event_synchronizer_Brtl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+       12 wire bits
+       12 public wires
+       12 public wire bits
+        4 ports
+        4 port bits
+        5 cells
+        1   $and
+        1   $not
+        3   $sdff
+
+=== timestamp_counter_Brtl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+      130 wire bits
+        6 public wires
+      130 public wire bits
+        3 ports
+       34 port bits
+        2 cells
+        1   $add
+        1   $sdff
+
+=== event_capture_Brtl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       11 wires
+      175 wire bits
+       11 public wires
+      175 public wire bits
+        6 ports
+       84 port bits
+        3 cells
+        2   $and
+        1   $not
+
+=== sync_fifo_Brtl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      100 wires
+      594 wire bits
+       47 public wires
+      444 public wire bits
+        9 ports
+      103 port bits
+       32 cells
+        3   $add
+        5   $and
+        1   $eq
+        1   $gt
+        2   $logic_not
+        1   $lt
+        1   $mem_v2
+        9   $mux
+        2   $not
+        1   $reduce_bool
+        1   $sdff
+        4   $sdffe
+        1   $sub
+
+=== host_register_interface_Brtl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       66 wires
+      454 wire bits
+       61 public wires
+      449 public wire bits
+       12 ports
+      124 port bits
+       36 cells
+        9   $and
+        6   $eq
+        1   $logic_not
+        7   $mux
+        6   $not
+        1   $or
+        2   $pmux
+        1   $reduce_or
+        1   $sdff
+        2   $sdffe
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       78 fpga_event_acquisition_top
+        3 event_capture_Brtl
+        5 event_synchronizer_Brtl
+       36 host_register_interface_Brtl
+       32 sync_fifo_Brtl
+        2 timestamp_counter_Brtl
+
+        +----------Count including submodules.
+        | 
+      214 wires
+     1574 wire bits
+      156 public wires
+     1419 public wire bits
+       44 ports
+      424 port bits
+        - memories
+        - memory bits
+        - processes
+       78 cells
+        4   $add
+       17   $and
+        7   $eq
+        1   $gt
+        3   $logic_not
+        1   $lt
+        1   $mem_v2
+       16   $mux
+       10   $not
+        1   $or
+        2   $pmux
+        1   $reduce_bool
+        1   $reduce_or
+        6   $sdff
+        6   $sdffe
+        1   $sub
+        5 submodules
+        1   event_capture_Brtl
+        1   event_synchronizer_Brtl
+        1   host_register_interface_Brtl
+        1   sync_fifo_Brtl
+        1   timestamp_counter_Brtl
+
+End of script. Logfile hash: 76fad047f4, time: 0.02s, user: 0.02s, system: 0.00s, MEM: 18.44 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 35% 2x read_verilog (0 sec), 15% 3x opt_clean (0 sec), ...

@@ -150,8 +150,8 @@ begin
         -- TEST 4: Fill FIFO to capacity
         wr_en <= '1';
 
-        for i in 0 to 15 loop
-            data_in <= std_logic_vector(to_unsigned(i, 32))
+        for write_idx in 0 to 15 loop
+            data_in <= std_logic_vector(to_unsigned(write_idx, 32))
                        & x"01" & x"00";
             wait until rising_edge(clk);
         end loop;
@@ -183,12 +183,12 @@ begin
         -- TEST 6: Drain FIFO and verify all 16 records
         rd_en <= '1';
 
-        for i in 0 to 15 loop
+        for read_idx in 0 to 15 loop
             wait until rising_edge(clk);
             wait for 1 ns;
 
             expected_data :=
-                std_logic_vector(to_unsigned(i, 32))
+                std_logic_vector(to_unsigned(read_idx, 32))
                 & x"01" & x"00";
 
             assert data_valid = '1' and data_out = expected_data
